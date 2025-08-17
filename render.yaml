@@ -1,0 +1,18 @@
+services:
+  - type: worker
+    name: discord-bot-worker
+    env: node
+    plan: free
+    runtime: docker
+    autoDeploy: true
+    region: frankfurt
+    dockerfilePath: ./bot/Dockerfile
+    envVars:
+      - key: TOKEN
+        sync: false
+      - key: CLIENT_ID
+        sync: false
+      - key: UPSTASH_REDIS_URL
+        sync: false
+      - key: UPSTASH_REDIS_TOKEN
+        sync: false
